@@ -38,6 +38,10 @@ if(CMAKE_SYSTEM_NAME STREQUAL "banan-os")
 	add_library(ban SHARED IMPORTED)
 	set_target_properties(ban PROPERTIES IMPORTED_LOCATION "${BAN}")
 
+	find_library(LIBCLIPBOARD clipboard REQUIRED)
+	add_library(libclipboard SHARED IMPORTED)
+	set_target_properties(libclipboard PROPERTIES IMPORTED_LOCATION "${LIBCLIPBOARD}")
+
 	find_library(LIBGUI gui REQUIRED)
 	add_library(libgui SHARED IMPORTED)
 	set_target_properties(libgui PROPERTIES IMPORTED_LOCATION "${LIBGUI}")
